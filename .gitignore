@@ -11,3 +11,4 @@ playwright-report/
 video/*.webm
 video/*.png
 video/onboarding.md
+drive-folder/

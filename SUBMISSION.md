@@ -3,8 +3,8 @@
 ## Links
 
 - **Live app:** https://main.d311axgebfyym1.amplifyapp.com (AWS: Amplify + API Gateway + Lambda + DynamoDB, region ap-south-1)
-- **Source code:** GitHub repo `Ashutoshbhagat140275/ajaia-docs` (also zipped in this folder)
-- **Walkthrough video:** https://claude.ai/artifact/PtwrWK5e2h6jN4D2h2UyVE (narrated; also `video/walkthrough-voice.mp4`; see `VIDEO_URL.txt`)
+- **Source code:** https://github.com/Ashutoshbhagat140275/ajaia-docs (public; also `ajaia-docs-source.zip` in this folder)
+- **Walkthrough video:** `ajaia-docs-walkthrough.mp4` in this folder (narrated, 3 min 17 s); the online link is in `VIDEO_URL.txt`
 
 ## Test accounts (no passwords)
 
@@ -20,18 +20,25 @@ Pick a user on the first screen. The session is per browser tab, so you can use 
 
 | Item | What it is |
 |---|---|
-| `README.md` | Local setup, tests, deploy steps, file import rules, known limits |
-| `ARCHITECTURE.md` | Architecture note: what I prioritized and why, data model, cuts, risks |
-| `AI_WORKFLOW.md` | AI workflow note |
-| `SUBMISSION.md` | This file |
+| `SUBMISSION.md` | This file: links, test accounts, what works, what's incomplete, what's next |
+| `README.md` | Local setup and run instructions, tests, deployment, file import rules, known limits |
+| `ARCHITECTURE.md` | Architecture note: what I prioritized and why, data model, deliberate cuts, risks |
+| `AI_WORKFLOW.md` | AI workflow note: tools, where AI helped, what I changed or rejected, how I verified |
 | `VIDEO_URL.txt` | Walkthrough video link |
-| `video/walkthrough-voice.mp4` | The narrated, captioned walkthrough (3 min 17 s) |
-| `video/walkthrough.mp4`, `VIDEO_SCRIPT.md` | Captions-only version, and a timed script for recording your own voice |
-| `shared/`, `api/`, `web/`, `scripts/`, `e2e/` | Source code |
-| `template.yaml`, `amplify.yml` | Infrastructure (AWS SAM) and frontend build (Amplify) |
+| `ajaia-docs-walkthrough.mp4` | The narrated, captioned walkthrough of the live app (3 min 17 s) |
+| `LIVE_URL.txt` | The live product URL and test accounts |
+| `ajaia-docs-source.zip` | Full source code, same as the GitHub repo |
+| `screenshots/` | Pictures of the main screens |
+
+Inside `ajaia-docs-source.zip`:
+
+| Path | What it is |
+|---|---|
+| `shared/`, `api/`, `web/`, `scripts/`, `e2e/` | Source code and tests |
+| `template.yaml`, `amplify.yml` | Infrastructure (AWS SAM) and frontend build |
 | `requirements/`, `spec/` | Requirements and technical spec (with the phased build plan) |
-| `design/` | Design handover, design-system source and the screens canvas source |
-| `design/screens/` | A PNG of every designed screen (29) |
+| `design/` | Design system, screen designs, and a PNG of every designed screen (`design/screens/`) |
+| `video/` | The walkthrough (with and without voice) and how it was recorded |
 
 ## What works (verified)
 
