@@ -4,7 +4,7 @@
 
 - **Live app:** https://main.d311axgebfyym1.amplifyapp.com (AWS: Amplify + API Gateway + Lambda + DynamoDB, region ap-south-1)
 - **Source code:** GitHub repo `Ashutoshbhagat140275/ajaia-docs` (also zipped in this folder)
-- **Walkthrough video:** https://claude.ai/artifact/PtwrWK5e2h6jN4D2h2UyVE (also `video/walkthrough.mp4`; see `VIDEO_URL.txt`)
+- **Walkthrough video:** https://claude.ai/artifact/PtwrWK5e2h6jN4D2h2UyVE (narrated; also `video/walkthrough-voice.mp4`; see `VIDEO_URL.txt`)
 
 ## Test accounts (no passwords)
 
@@ -25,7 +25,8 @@ Pick a user on the first screen. The session is per browser tab, so you can use 
 | `AI_WORKFLOW.md` | AI workflow note |
 | `SUBMISSION.md` | This file |
 | `VIDEO_URL.txt` | Walkthrough video link |
-| `video/walkthrough.mp4`, `VIDEO_SCRIPT.md` | The captioned walkthrough (3 min 13 s) and a timed voice-over script |
+| `video/walkthrough-voice.mp4` | The narrated, captioned walkthrough (3 min 17 s) |
+| `video/walkthrough.mp4`, `VIDEO_SCRIPT.md` | Captions-only version, and a timed script for recording your own voice |
 | `shared/`, `api/`, `web/`, `scripts/`, `e2e/` | Source code |
 | `template.yaml`, `amplify.yml` | Infrastructure (AWS SAM) and frontend build (Amplify) |
 | `requirements/`, `spec/` | Requirements and technical spec (with the phased build plan) |

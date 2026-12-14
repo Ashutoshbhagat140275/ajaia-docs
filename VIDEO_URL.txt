@@ -1,5 +1,7 @@
-Walkthrough video (3 min 13 s, captioned screen recording of the live app):
+Walkthrough video (3 min 17 s, narrated + captioned screen recording of the live app):
 https://claude.ai/artifact/PtwrWK5e2h6jN4D2h2UyVE
 
-The MP4 is also in this folder: video/walkthrough.mp4
-Voice-over script with timings: VIDEO_SCRIPT.md
+Files in this folder:
+- video/walkthrough-voice.mp4  (with voice-over, Sarvam AI text-to-speech)
+- video/walkthrough.mp4        (captions only, no audio)
+Narration text: scripts/voiceover.py (rebuild with: python scripts/voiceover.py)
