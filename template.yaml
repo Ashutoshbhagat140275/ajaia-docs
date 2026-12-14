@@ -20,7 +20,8 @@ Globals:
   Function:
     Runtime: nodejs22.x
     Architectures: [arm64]
-    MemorySize: 512
+    # 1024 MB = more CPU: shorter cold starts and calls, so fewer run at once (new accounts allow ~10 concurrent).
+    MemorySize: 1024
     Environment:
       Variables:
         TABLE_PREFIX: !Ref TablePrefix

@@ -56,11 +56,39 @@ export function useLiveDoc(docId: string, me: LiveUser) {
     };
 
     const mayEdit = me.role === "owner" || me.role === "editor";
-    const onDocUpdate = (u: Uint8Array, origin: unknown) => {
-      if (origin !== REMOTE && mayEdit) send({ type: "update", data: toB64(u) });
+
+    // Every message is one Lambda call on AWS, and accounts can have low concurrency limits.
+    // So keystrokes are merged and sent every BATCH_MS, presence at most every PRESENCE_MS,
+    // and RESYNC_MS after typing stops the full state is sent once: if any message was dropped
+    // (e.g. throttled), the server and other tabs get the missing pieces (Yjs ignores duplicates).
+    const BATCH_MS = 200, PRESENCE_MS = 300, RESYNC_MS = 2000, MAX_RESYNC_BYTES = 85_000;
+    let pending: Uint8Array[] = [];
+    let batchTimer: ReturnType<typeof setTimeout> | undefined;
+    let resyncTimer: ReturnType<typeof setTimeout> | undefined;
+    let presenceTimer: ReturnType<typeof setTimeout> | undefined;
+    const flush = () => {
+      batchTimer = undefined;
+      if (!pending.length || ws?.readyState !== WebSocket.OPEN) return;
+      const merged = Y.mergeUpdates(pending);
+      pending = [];
+      send({ type: "update", data: toB64(merged) });
+      clearTimeout(resyncTimer);
+      resyncTimer = setTimeout(() => {
+        const full = Y.encodeStateAsUpdate(ydoc);
+        if (full.byteLength <= MAX_RESYNC_BYTES) send({ type: "update", data: toB64(full) });
+      }, RESYNC_MS);
     };
-    const onAwareness = ({ added, updated, removed: gone }: { added: number[]; updated: number[]; removed: number[] }, origin: unknown) => {
-      if (origin === "local") send({ type: "awareness", data: toB64(encodeAwarenessUpdate(awareness, [...added, ...updated, ...gone])) });
+    const onDocUpdate = (u: Uint8Array, origin: unknown) => {
+      if (origin === REMOTE || !mayEdit) return;
+      pending.push(u);
+      batchTimer ??= setTimeout(flush, BATCH_MS);
+    };
+    const onAwareness = (_changes: unknown, origin: unknown) => {
+      if (origin !== "local") return;
+      presenceTimer ??= setTimeout(() => {
+        presenceTimer = undefined;
+        sendMyPresence();
+      }, PRESENCE_MS);
     };
     ydoc.on("update", onDocUpdate);
     awareness.on("update", onAwareness);
@@ -71,6 +99,12 @@ export function useLiveDoc(docId: string, me: LiveUser) {
       stopped = true;
       clearTimeout(retryTimer);
       clearTimeout(offlineTimer);
+      clearTimeout(resyncTimer);
+      clearTimeout(presenceTimer);
+      if (batchTimer) {
+        clearTimeout(batchTimer);
+        flush();
+      }
       ws?.close();
     };
 
@@ -146,6 +180,7 @@ export function useLiveDoc(docId: string, me: LiveUser) {
 
     return () => {
       removeAwarenessStates(awareness, [ydoc.clientID], "local");
+      sendMyPresence();
       stop();
       ydoc.off("update", onDocUpdate);
       awareness.destroy();

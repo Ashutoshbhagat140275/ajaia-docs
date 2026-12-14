@@ -10,6 +10,12 @@ Write only what the next session would otherwise have to search for. Log hours s
 - Infra: `template.yaml` passes `sam validate --lint`; `npm run build:api` bundles both Lambdas (aws-sdk external). NOT deployed yet; Amplify app and the T1.1 user step are still to do.
 - Repo: github.com/Ashutoshbhagat140275/ajaia-docs (private), branch main.
 
+## Deployment - done 2026-12-15
+- AWS account 346720668808 (default CLI profile), region ap-south-1. Stack `ajaia-docs` (SAM, config in git-ignored samconfig.toml with the JwtSecret).
+- HTTP API https://s7zexbz51f.execute-api.ap-south-1.amazonaws.com · WebSocket wss://z3w6juzry1.execute-api.ap-south-1.amazonaws.com/live
+- Web: Amplify app d311axgebfyym1, manual deploys via `python scripts/deploy_web.py d311axgebfyym1` → https://main.d311axgebfyym1.amplifyapp.com
+- Surprise: account Lambda concurrency = 10 → per-keystroke WS messages were throttled and lost. Fix: client batching (200 ms), presence throttle (300 ms), full-state resync 2 s after typing; Lambdas 1024 MB. Live E2E (`PW_BASE_URL=... npm run test:e2e`) passes.
+
 <!-- Example:
 ## T1.3 Documents API - done 2026-12-15
 - Routes: api/src/routes/documents.ts (create, get, patch, remove, list)

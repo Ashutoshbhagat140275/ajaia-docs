@@ -124,7 +124,7 @@ No scheduler. Two jobs run inside normal handlers:
 | Name | URL | Used for |
 |---|---|---|
 | Local | http://localhost:5173 (api :3001, ws :3002, dynalite :4567) | Building and "Done when" checks. Data resets on restart (dynalite in memory) and is re-seeded. |
-| Live | `https://main.<appid>.amplifyapp.com` (filled in at T1.1) | Reviewers; phase checks. |
+| Live | https://main.d311axgebfyym1.amplifyapp.com (API https://s7zexbz51f.execute-api.ap-south-1.amazonaws.com, WS wss://z3w6juzry1.execute-api.ap-south-1.amazonaws.com/live) | Reviewers; phase checks. |
 
 ## Security
 - JWT (HS256, 12h expiry) holds `{ sub: userId }`. Only seeded user IDs are accepted.

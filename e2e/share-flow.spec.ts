@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 async function signIn(page: Page, name: "Alice Rao" | "Bob Mehta" | "Carol Diaz") {
   await page.goto("/login");
   await page.getByRole("button", { name: new RegExp(name) }).click();
-  await expect(page.getByRole("heading", { name: "Documents" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Documents", exact: true })).toBeVisible();
 }
 
 test("Alice creates and formats a doc, shares it with Bob, and they edit it live together", async ({ browser }) => {
@@ -49,6 +49,14 @@ test("Alice creates and formats a doc, shares it with Bob, and they edit it live
   await bob.keyboard.type("Hello from Bob");
   await expect(editorA).toContainText("Hello from Bob");
   await expect(alice.getByRole("status").filter({ hasText: "Live" })).toBeVisible();
+
+  // Alice deletes it (also keeps a deployed demo clean); Bob loses it.
+  await alice.goto("/");
+  await alice.getByRole("button", { name: "More actions for E2E doc" }).click();
+  await alice.getByRole("menuitem", { name: "Delete" }).click();
+  await alice.getByRole("dialog").getByRole("button", { name: "Delete" }).click();
+  await expect(alice.getByText("Document deleted")).toBeVisible();
+  await expect(alice.getByRole("link", { name: "E2E doc" })).toHaveCount(0);
 });
 
 test("a viewer gets a read-only document", async ({ page }) => {

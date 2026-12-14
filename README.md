@@ -2,7 +2,7 @@
 
 A small collaborative document editor: rich-text documents with autosave, file import, Viewer/Editor sharing, and **live co-editing** (two people typing in the same document, with presence and named cursors).
 
-- **Live demo:** _added after deployment_ (see `SUBMISSION.md`)
+- **Live demo:** https://main.d311axgebfyym1.amplifyapp.com (AWS ap-south-1)
 - **Stack:** React + Vite + TipTap + Tailwind · Express on AWS Lambda · API Gateway WebSocket + Yjs · DynamoDB · AWS SAM · Amplify Hosting
 
 ## Demo users (no passwords)
@@ -69,12 +69,21 @@ sam deploy --guided   # first time: stack ajaia-docs, region ap-south-1,
 npm run seed -- --aws # demo users' documents and shares (safe to re-run)
 ```
 
-Frontend: connect this GitHub repo in **AWS Amplify Hosting** (branch `main`). Amplify reads `amplify.yml`. Set these environment variables:
+Frontend: **AWS Amplify Hosting**, deployed without a Git link. One command builds the app against the stack's outputs and uploads it:
 
-- `VITE_API_URL` = the `HttpApiUrl` output
-- `VITE_WS_URL` = the `WebSocketUrl` output
+```bash
+python scripts/deploy_web.py <amplify-app-id>    # live app: d311axgebfyym1
+```
 
-Add a rewrite so the app's routes work: source `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json)$)([^.]+$)/>`, target `/index.html`, type **200 (Rewrite)**.
+One-time setup (already done for the live app): run `aws amplify create-app --name ajaia-docs --platform WEB` with a rewrite so the app's routes work (source `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json)$)([^.]+$)/>`, target `/index.html`, type `200`). Then run `aws amplify create-branch --branch-name main`.
+
+Alternatively, connect this repo in the Amplify console. It then builds with `amplify.yml`. Set `VITE_API_URL` to the `HttpApiUrl` output and `VITE_WS_URL` to the `WebSocketUrl` output.
+
+Smoke-test a deployed site with the same browser tests:
+
+```bash
+PW_BASE_URL=https://main.d311axgebfyym1.amplifyapp.com npm run test:e2e
+```
 
 If `VITE_WS_URL` is empty, the editor falls back to HTTP autosave with a version check. Saving still works; it just isn't live.
 
@@ -93,4 +102,5 @@ spec/ requirements/ design/   requirements, technical spec, UI design and screen
 - The demo has no real login: anyone can pick a seeded user. Every API call and socket still checks a signed token and the user's role on the server.
 - The WebSocket token travels in the connection URL, because browsers can't set headers on WebSockets. That's fine for seeded demo users. A real product would use a short-lived ticket.
 - Local data is in memory and resets when `npm run dev` restarts.
+- New AWS accounts allow only 10 Lambda functions to run at the same time. To stay under that, live edits are batched (every 200 ms) and presence updates are sent at most every 300 ms. Each editor also re-sends its full state 2 s after typing stops, so a message dropped by throttling heals itself. If the first edits arrive while the Lambdas are cold, they can take a second or two to appear for others.
 - The layout is laptop-first. It works on a tablet, and is not tuned for phones.

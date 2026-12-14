@@ -2,7 +2,7 @@
 
 ## Links
 
-- **Live app:** _added after deployment_
+- **Live app:** https://main.d311axgebfyym1.amplifyapp.com (AWS: Amplify + API Gateway + Lambda + DynamoDB, region ap-south-1)
 - **Source code:** GitHub repo `Ashutoshbhagat140275/ajaia-docs` (also zipped in this folder)
 - **Walkthrough video:** see `VIDEO_URL.txt`
 
@@ -45,7 +45,7 @@ Pick a user on the first screen. The session is per browser tab, so you can use 
 
 ## What's incomplete
 
-- ✍️ _Fill in after deployment: anything that behaved differently on AWS._
+- On AWS, the first live edits after an idle period can take a second or two to show up for others. Cold Lambdas, plus this account's limit of 10 Lambdas running at once, cause it. Batching and a self-healing resync keep the text correct, and the live browser test passes on the deployed site.
 - No real authentication (by design for the demo).
 - No phone-specific layout.
 

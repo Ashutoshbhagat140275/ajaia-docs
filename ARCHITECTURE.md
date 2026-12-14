@@ -42,6 +42,10 @@ Users are a fixed list in code (`SEEDED_USERS`). Signing in means picking one an
 - **Editors re-sharing, renaming or deleting.** Only the owner can.
 - **Phone layout.** The app is laptop-first and works on a tablet.
 
+## Built for Lambda's limits
+
+Every WebSocket message is one Lambda call, and this AWS account allows only 10 Lambdas running at once. So the client batches edits every 200 ms and sends presence at most every 300 ms. Two seconds after typing stops, it re-sends its full Yjs state. Yjs ignores updates the server already has, so any message dropped by throttling is repaired. This came from a real failure on the deployed site, and the live browser test now covers it.
+
 ## Risks I know about
 
 - The token is in the WebSocket URL, so it can appear in access logs. That's acceptable for demo users. A real product would use a short-lived connect ticket.
