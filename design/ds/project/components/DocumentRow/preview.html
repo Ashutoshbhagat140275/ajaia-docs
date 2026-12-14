@@ -1,0 +1,12 @@
+<!-- @dsCard group="Documents" height=80 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>DocumentRow — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AjaiaDocs, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"ad-table",style:{margin:"12px"}}, h(A.DocumentRow,{title:"Welcome to Ajaia Docs",owner:{name:"Alice Rao",color:"alice"},role:"editor",edited:"Edited 5 min ago",exact:"14 Dec 2026, 10:42"})));
+</script>
+</body>
+</html>

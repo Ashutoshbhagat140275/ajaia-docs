@@ -1,0 +1,440 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-14T18:40:00Z"
+ },
+ "title": "Ajaia Docs - Screens",
+ "launch": {
+  "view": "canvas",
+  "page": "m6-live-editing"
+ },
+ "pages": [
+  {
+   "id": "layout-options",
+   "name": "Layout options"
+  },
+  {
+   "id": "m1-users-session",
+   "name": "M1 - Users & session"
+  },
+  {
+   "id": "m2-documents",
+   "name": "M2 - Documents"
+  },
+  {
+   "id": "m3-documents-list",
+   "name": "M3 - Documents list"
+  },
+  {
+   "id": "m4-file-import",
+   "name": "M4 - File import"
+  },
+  {
+   "id": "m5-sharing",
+   "name": "M5 - Sharing"
+  },
+  {
+   "id": "m6-live-editing",
+   "name": "M6 - Live editing"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Option A - Classic: toolbar strip under the title bar",
+   "page": "layout-options",
+   "expand": "fill"
+  },
+  "EditorOptionB.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Option B - Focused: one top bar, toolbar on the paper",
+   "page": "layout-options",
+   "expand": "fill"
+  },
+  "EditorOptionC.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Option C - Side panel: people and status on the right",
+   "page": "layout-options",
+   "expand": "fill"
+  },
+  "Login.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "User switcher",
+   "page": "m1-users-session",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "LoginError.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 640,
+   "title": "User switcher - Can't reach the server",
+   "page": "m1-users-session",
+   "expand": "fill"
+  },
+  "EditorOwner.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Editor",
+   "page": "m2-documents",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EditorNew.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 820,
+   "title": "Editor - New document",
+   "page": "m2-documents",
+   "expand": "fill"
+  },
+  "EditorSaveStates.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 520,
+   "title": "Editor - Save states",
+   "page": "m2-documents",
+   "expand": "fill"
+  },
+  "EditorConflict.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Editor - Changed elsewhere",
+   "page": "m2-documents",
+   "expand": "fill"
+  },
+  "EditorNotFound.dc.html": {
+   "x": 5440,
+   "y": 0,
+   "w": 1280,
+   "h": 640,
+   "title": "Editor - Not found",
+   "page": "m2-documents",
+   "expand": "fill"
+  },
+  "DocumentsMine.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Documents",
+   "page": "m3-documents-list",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DocumentsShared.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 700,
+   "title": "Documents - Shared with me",
+   "page": "m3-documents-list",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DocumentsEmpty.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 760,
+   "title": "Documents - Empty",
+   "page": "m3-documents-list",
+   "expand": "fill"
+  },
+  "DocumentsSharedEmpty.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 700,
+   "title": "Documents - Shared with me empty",
+   "page": "m3-documents-list",
+   "expand": "fill"
+  },
+  "DocumentsNoMatch.dc.html": {
+   "x": 5440,
+   "y": 0,
+   "w": 1280,
+   "h": 700,
+   "title": "Documents - No search match",
+   "page": "m3-documents-list",
+   "expand": "fill"
+  },
+  "DocumentsLoading.dc.html": {
+   "x": 6800,
+   "y": 0,
+   "w": 1280,
+   "h": 640,
+   "title": "Documents - Loading",
+   "page": "m3-documents-list",
+   "expand": "fill"
+  },
+  "DocumentsError.dc.html": {
+   "x": 8160,
+   "y": 0,
+   "w": 1280,
+   "h": 560,
+   "title": "Documents - Couldn't load",
+   "page": "m3-documents-list",
+   "expand": "fill"
+  },
+  "DocumentsRowMenu.dc.html": {
+   "x": 9520,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Documents - Row menu",
+   "page": "m3-documents-list",
+   "expand": "fill"
+  },
+  "DocumentsDelete.dc.html": {
+   "x": 10880,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Documents - Delete confirm",
+   "page": "m3-documents-list",
+   "expand": "fill"
+  },
+  "ImportImporting.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Import button - Importing",
+   "page": "m4-file-import",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ImportDone.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 880,
+   "title": "Import button - Imported",
+   "page": "m4-file-import",
+   "expand": "fill"
+  },
+  "ImportErrors.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 600,
+   "title": "Import button - Errors",
+   "page": "m4-file-import",
+   "expand": "fill"
+  },
+  "ShareDialog.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Share dialog",
+   "page": "m5-sharing",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ShareDialogError.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Share dialog - Unknown email",
+   "page": "m5-sharing",
+   "expand": "fill"
+  },
+  "ShareDialogEmpty.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 820,
+   "title": "Share dialog - Only you",
+   "page": "m5-sharing",
+   "expand": "fill"
+  },
+  "EditorAsEditor.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Editor - Editor role",
+   "page": "m5-sharing",
+   "expand": "fill"
+  },
+  "EditorAsViewer.dc.html": {
+   "x": 5440,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Editor - View only",
+   "page": "m5-sharing",
+   "expand": "fill"
+  },
+  "EditorLiveBob.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Editor - Live",
+   "page": "m6-live-editing",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EditorConnecting.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 760,
+   "title": "Editor - Connecting",
+   "page": "m6-live-editing",
+   "expand": "fill"
+  },
+  "EditorReconnecting.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Editor - Reconnecting",
+   "page": "m6-live-editing",
+   "expand": "fill"
+  },
+  "EditorOffline.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Editor - Offline",
+   "page": "m6-live-editing",
+   "expand": "fill"
+  },
+  "EditorAccessRemoved.dc.html": {
+   "x": 5440,
+   "y": 0,
+   "w": 1280,
+   "h": 640,
+   "title": "Editor - Access removed",
+   "page": "m6-live-editing",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "EditorOptionB.dc.html",
+  "EditorOptionC.dc.html",
+  "Login.dc.html",
+  "LoginError.dc.html",
+  "EditorOwner.dc.html",
+  "EditorNew.dc.html",
+  "EditorSaveStates.dc.html",
+  "EditorConflict.dc.html",
+  "EditorNotFound.dc.html",
+  "DocumentsMine.dc.html",
+  "DocumentsShared.dc.html",
+  "DocumentsEmpty.dc.html",
+  "DocumentsSharedEmpty.dc.html",
+  "DocumentsNoMatch.dc.html",
+  "DocumentsLoading.dc.html",
+  "DocumentsError.dc.html",
+  "DocumentsRowMenu.dc.html",
+  "DocumentsDelete.dc.html",
+  "ImportImporting.dc.html",
+  "ImportDone.dc.html",
+  "ImportErrors.dc.html",
+  "ShareDialog.dc.html",
+  "ShareDialogError.dc.html",
+  "ShareDialogEmpty.dc.html",
+  "EditorAsEditor.dc.html",
+  "EditorAsViewer.dc.html",
+  "EditorLiveBob.dc.html",
+  "EditorConnecting.dc.html",
+  "EditorReconnecting.dc.html",
+  "EditorOffline.dc.html",
+  "EditorAccessRemoved.dc.html"
+ ],
+ "notes": {
+  "t-layout": {
+   "x": 0,
+   "y": -300,
+   "text": "Editor - 3 layout options",
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "layout-options"
+  },
+  "t-m1": {
+   "x": 0,
+   "y": -300,
+   "text": "M1 - Users & session",
+   "kind": "title1",
+   "maxW": 2640,
+   "page": "m1-users-session"
+  },
+  "t-m2-documents": {
+   "x": 0,
+   "y": -300,
+   "text": "M2 - Documents",
+   "kind": "title1",
+   "maxW": 6720,
+   "page": "m2-documents"
+  },
+  "t-m3-documents-list": {
+   "x": 0,
+   "y": -300,
+   "text": "M3 - Documents list",
+   "kind": "title1",
+   "maxW": 12160,
+   "page": "m3-documents-list"
+  },
+  "t-m4-file-import": {
+   "x": 0,
+   "y": -300,
+   "text": "M4 - File import",
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "m4-file-import"
+  },
+  "t-m5-sharing": {
+   "x": 0,
+   "y": -300,
+   "text": "M5 - Sharing",
+   "kind": "title1",
+   "maxW": 6720,
+   "page": "m5-sharing"
+  },
+  "t-m6-live-editing": {
+   "x": 0,
+   "y": -300,
+   "text": "M6 - Live editing",
+   "kind": "title1",
+   "maxW": 6720,
+   "page": "m6-live-editing"
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Ajaia Docs",
+   "namespace": "ajaiadocs",
+   "artifact": "https://claude.ai/artifact/FV33kMfuTcYrgFYWNUJcKa",
+   "version": "1797272289-beb7",
+   "copiedAt": "2026-12-14T18:40:00Z"
+  }
+ ]
+}

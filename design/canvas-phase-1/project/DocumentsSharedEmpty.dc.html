@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Documents - Shared with me empty</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ajaiadocs/tokens.css">
+<link rel="stylesheet" href="ds/ajaiadocs/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--accent-ink)}
+a.ad-btn,a.ad-iconbtn,a.ad-row-title,a.ad-brand{text-decoration:none}
+a.ad-row-title{color:var(--ink)}
+</style>
+</helmet>
+<div style="position: relative; min-height: 700px; background: var(--bg); color: var(--body); font-family: var(--font-sans); display: flex; flex-direction: column;">
+<header class="ad-header"><a class="ad-brand" href="DocumentsMine.dc.html">Ajaia Docs</a><div class="ad-me"><span class="ad-av ad-av-md ad-av-alice" role="img" aria-label="Alice Rao">AR</span>Alice Rao<a class="ad-btn ad-btn-ghost ad-btn-sm" href="Login.dc.html">Switch user</a></div></header><main style="flex: 1; width: 100%; max-width: var(--content-max); margin: 0 auto; box-sizing: border-box; padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6);"><div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4);"><h1 class="page-title" style="margin: 0; color: var(--ink);">Documents</h1><div style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2);"><div style="display: flex; gap: var(--space-3);"><a class="ad-btn ad-btn-secondary" href="ImportImporting.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4 M7 9l5-5l5 5 M5 20h14"></path></svg>Import file</a><a class="ad-btn ad-btn-primary" href="EditorNew.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"></path></svg>New document</a></div><span class="meta" style="color: var(--muted);">Supports .txt, .md, .docx, .html — up to 5 MB</span></div></div><div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4);"><div class="ad-tabs" role="tablist" aria-label="Documents" style="flex: 1 1 320px;"><a class="ad-tab" role="tab" aria-selected="false" href="DocumentsMine.dc.html" style="text-decoration: none;">My documents<span class="ad-count">3</span></a><a class="ad-tab" role="tab" aria-selected="true" href="DocumentsShared.dc.html" style="text-decoration: none;">Shared with me<span class="ad-count">0</span></a></div><div class="ad-field" style="width: 280px;"><label class="ad-sr" for="q">Search by title</label><div class="ad-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 1 0 14a7 7 0 0 1 0-14z M16.5 16.5L21 21"></path></svg><input id="q" class="ad-input ad-input-search" placeholder="Search by title" value="" style="width: 100%; box-sizing: border-box;"></div></div></div><div class="ad-table"><div class="ad-empty"><svg class="ad-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-.01 M2 20a7 7 0 0 1 14 0 M16 4a4 4 0 0 1 0 8 M22 20a7 7 0 0 0-4-6.3"></path></svg><h3>Nothing shared with you yet</h3><p>When someone shares a document with you, it shows up here.</p></div></div><p class="meta" style="margin: 0; color: var(--muted);">Sample documents and names.</p></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

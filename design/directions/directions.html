@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ajaia Docs directions</title>
+<meta name="claude:search" content="Three side-by-side style options for a small collaborative document editor called Ajaia Docs. Each card shows a palette, a font pair, a documents list, an editor header with toolbar and buttons, so the owner can pick a look and feel. A mood board or style tile comparison.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--page:#eeeeef;--pink:#1d1d1f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--page);color:var(--pink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 8px;font-weight:600}
+.lead{margin:0 0 6px;color:#46464a;max-width:70ch}
+.note{margin:0 0 28px;color:#5b5b60;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;max-width:1400px}
+.card{background:var(--bg);color:var(--body);font-family:var(--fb);border-radius:var(--rl);padding:var(--pad);display:flex;flex-direction:column;gap:var(--gap);border:1px solid #d6d6d9}
+.tag{font:600 13px/1.3 Inter,sans-serif;color:#5b5b60;margin:0}
+.name{font-family:var(--fh);font-weight:var(--hw);color:var(--ink);font-size:30px;line-height:1.05;margin:0;letter-spacing:var(--ls)}
+.feel{margin:0;font-size:15px}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sw div{font-size:12px;color:var(--muted);line-height:1.3}
+.sw i{display:block;height:40px;border-radius:var(--rs);border:1px solid var(--line);margin-bottom:4px}
+.fonts{background:var(--surface);border:1px solid var(--line);border-radius:var(--rm);padding:14px 16px}
+.fonts b{display:block;font-family:var(--fh);font-weight:var(--hw);color:var(--ink);font-size:34px;line-height:1.05;letter-spacing:var(--ls)}
+.fonts p{margin:6px 0 0;font-size:15px}
+.fonts small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+.app{background:var(--surface);border:1px solid var(--line);border-radius:var(--rm);overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--fh);font-weight:var(--hw);color:var(--ink);font-size:19px;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.me{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 11px/1 Inter,sans-serif;color:#fff;flex:none}
+.tabs{display:flex;gap:4px;padding:0 14px;border-bottom:1px solid var(--line)}
+.tabs span{padding:10px 8px;font-size:14px;color:var(--muted)}
+.tabs .on{color:var(--ink);font-weight:500;box-shadow:var(--tabon)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:var(--rowpad) 14px;border-bottom:1px solid var(--line);align-items:center}
+.row:last-child{border-bottom:0}
+.row strong{color:var(--ink);font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row span{font-size:13px;color:var(--muted)}
+.badge{font:500 12px/1 var(--fb);padding:5px 8px;border-radius:var(--rbadge);white-space:nowrap;justify-self:end}
+.b-owner{background:var(--ink);color:#fff}
+.b-edit{background:var(--accent-soft);color:var(--accent-ink)}
+.b-view{background:transparent;color:var(--body);border:1px solid var(--line-strong)}
+.ed{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.edtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.edtop h3{margin:0;font-family:var(--fh);font-weight:var(--hw);color:var(--ink);font-size:20px;line-height:1.1;flex:1 1 180px}
+.stat{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.live{color:var(--success);font-weight:500}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--success)}
+.avs{display:flex}.avs .av{border:2px solid var(--surface);margin-left:-6px}
+.tb{display:flex;flex-wrap:wrap;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:var(--rs);padding:3px}
+.tb span{min-width:30px;height:30px;display:grid;place-items:center;border-radius:var(--rs);font-size:14px;color:var(--body);padding:0 6px}
+.tb .act{background:var(--tbact);color:var(--tbactink)}
+.tb .sep{min-width:1px;width:1px;padding:0;background:var(--line);margin:4px 3px;height:22px}
+.doc{color:var(--body);font-size:15px}
+.doc h4{font-family:var(--fh);font-weight:var(--hw);color:var(--ink);font-size:22px;margin:0 0 4px;letter-spacing:var(--ls)}
+.doc p{margin:0}
+.caret{display:inline-block;width:2px;height:18px;background:#16a34a;vertical-align:-3px;position:relative}
+.caret em{position:absolute;bottom:18px;left:0;background:#16a34a;color:#fff;font:600 11px/1 Inter,sans-serif;font-style:normal;padding:3px 5px;border-radius:3px;white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:500 15px/1 var(--fb);min-height:44px;padding:0 18px;border-radius:var(--rbtn);cursor:pointer}
+.p{background:var(--primary);color:var(--onprimary);border:1px solid var(--primary)}
+.s{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.help{font-size:13px;color:var(--muted);margin:-4px 0 0}
+/* Direction 1: house style */
+.d1{--bg:#fafafa;--surface:#ffffff;--ink:#171717;--body:#404040;--muted:#6b6b6b;--line:#e5e5e5;--line-strong:#8a8a8a;--accent:#b45309;--accent-soft:#fef3c7;--accent-ink:#92400e;--success:#15803d;--danger:#b91c1c;
+ --primary:#171717;--onprimary:#fff;--fh:"Cormorant Garamond",Georgia,serif;--hw:600;--fb:Inter,system-ui,sans-serif;--ls:-.01em;
+ --rl:10px;--rm:6px;--rs:4px;--rbtn:4px;--rbadge:4px;--pad:24px;--gap:18px;--rowpad:12px;--tabon:inset 0 -2px 0 #b45309;--tbact:#f5f5f5;--tbactink:#171717}
+/* Direction 2: bright and friendly */
+.d2{--bg:#ffffff;--surface:#f6f6f3;--ink:#16161d;--body:#3a3a46;--muted:#5f5f6b;--line:#e2e2dc;--line-strong:#8a8a93;--accent:#2546c9;--accent-soft:#e4e9ff;--accent-ink:#1e3aa8;--success:#157347;--danger:#c0262d;
+ --primary:#2546c9;--onprimary:#fff;--fh:"Plus Jakarta Sans",system-ui,sans-serif;--hw:700;--fb:"Plus Jakarta Sans",system-ui,sans-serif;--ls:-.02em;
+ --rl:20px;--rm:14px;--rs:8px;--rbtn:999px;--rbadge:999px;--pad:28px;--gap:22px;--rowpad:16px;--tabon:inset 0 -3px 0 #2546c9;--tbact:#e4e9ff;--tbactink:#1e3aa8}
+/* Direction 3: precision tool */
+.d3{--bg:#e9eaec;--surface:#ffffff;--ink:#141517;--body:#2b2d31;--muted:#5c5f66;--line:#d3d5d9;--line-strong:#80848b;--accent:#ff4f00;--accent-soft:#ffe4d6;--accent-ink:#a83400;--success:#1d7a3e;--danger:#c4161c;
+ --primary:#141517;--onprimary:#fff;--fh:Geist,system-ui,sans-serif;--hw:600;--fb:Geist,system-ui,sans-serif;--ls:-.02em;
+ --rl:4px;--rm:3px;--rs:2px;--rbtn:3px;--rbadge:2px;--pad:20px;--gap:14px;--rowpad:9px;--tabon:inset 0 -2px 0 #ff4f00;--tbact:#141517;--tbactink:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<h1>Ajaia Docs directions</h1>
+<p class="lead">Pick the look for Ajaia Docs. All three use the same content, so only the style differs.</p>
+<p class="note">Names, documents and times are sample content.</p>
+<div class="grid" id="grid"></div>
+
+<script>
+{
+const dirs = [
+  {c:"d1", tag:"Direction 1 · Quiet monochrome (house style)", feel:"Calm and editorial. Black and white do the work; warm amber marks only what is active. Serif headings make documents feel like real writing.",
+   fonts:"Cormorant Garamond + Inter",
+   sw:[["Ground","#fafafa"],["Surface","#ffffff"],["Ink","#171717"],["Body","#404040"],["Accent","#b45309"],["Accent soft","#fef3c7"]]},
+  {c:"d2", tag:"Direction 2 · Bright and friendly", feel:"Open and welcoming. Rounder shapes, more space, a confident cobalt for the main actions. Feels like a modern team tool.",
+   fonts:"Plus Jakarta Sans",
+   sw:[["Ground","#ffffff"],["Surface","#f6f6f3"],["Ink","#16161d"],["Body","#3a3a46"],["Accent","#2546c9"],["Accent soft","#e4e9ff"]]},
+  {c:"d3", tag:"Direction 3 · Precision tool", feel:"Compact and exact. Aluminium grey, sharp corners, tight rows, one orange pointer for focus. Feels like a pro instrument.",
+   fonts:"Geist",
+   sw:[["Ground","#e9eaec"],["Surface","#ffffff"],["Ink","#141517"],["Body","#2b2d31"],["Accent","#ff4f00"],["Accent soft","#ffe4d6"]]}
+];
+const card = d => `
+<section class="card ${d.c}" aria-label="${d.tag}">
+  <p class="tag">${d.tag}</p>
+  <p class="feel">${d.feel}</p>
+  <div class="sw">${d.sw.map(([n,v])=>`<div><i style="background:${v}"></i>${n}<br>${v}</div>`).join("")}</div>
+  <div class="fonts"><b>Ajaia Docs</b>
+    <p>Create a document, format it, and share it with your team as a Viewer or an Editor.</p>
+    <small>${d.fonts}</small></div>
+  <div class="app">
+    <div class="bar"><span class="brand"><span class="dot"></span>Ajaia Docs</span>
+      <span class="me"><span class="av" style="background:#16a34a">BM</span>Bob Mehta</span></div>
+    <div class="tabs"><span>My documents</span><span class="on">Shared with me</span></div>
+    <div class="row"><strong>Welcome to Ajaia Docs</strong><span class="badge b-edit">Editor</span><span>Alice Rao · Edited 5 min ago</span></div>
+    <div class="row"><strong>Q1 planning notes</strong><span class="badge b-view">View only</span><span>Carol Diaz · Edited yesterday</span></div>
+  </div>
+  <div class="app"><div class="ed">
+    <div class="edtop"><h3>Welcome to Ajaia Docs</h3><span class="badge b-edit">Editor</span>
+      <span class="stat">Saved</span><span class="stat live">Live</span>
+      <span class="avs"><span class="av" style="background:#2563eb">AR</span><span class="av" style="background:#16a34a">BM</span></span></div>
+    <div class="tb" aria-label="Toolbar sample"><span>↶</span><span>↷</span><span class="sep"></span><span>H1</span><span>H2</span><span class="sep"></span><span class="act"><b>B</b></span><span><i>I</i></span><span><u>U</u></span><span><s>S</s></span><span class="sep"></span><span>• List</span><span>1. List</span><span class="sep"></span><span>Link</span></div>
+    <div class="doc"><h4>Getting started</h4><p>Share a document with <b>bob@ajaia.test</b> as an Editor<span class="caret"><em>Bob Mehta</em></span> and watch the changes arrive live.</p></div>
+  </div></div>
+  <div class="btns"><button class="p" type="button">+ New document</button><button class="s" type="button">Import file</button></div>
+  <p class="help">Supports .txt, .md, .docx, .html — up to 5 MB</p>
+</section>`;
+document.getElementById("grid").innerHTML = dirs.map(card).join("");
+}
+</script>
+</body>
+</html>

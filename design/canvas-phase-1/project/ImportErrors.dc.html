@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Import button - Errors</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ajaiadocs/tokens.css">
+<link rel="stylesheet" href="ds/ajaiadocs/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--accent-ink)}
+a.ad-btn,a.ad-iconbtn,a.ad-row-title,a.ad-brand{text-decoration:none}
+a.ad-row-title{color:var(--ink)}
+</style>
+</helmet>
+<div style="position: relative; min-height: 600px; background: var(--bg); color: var(--body); font-family: var(--font-sans); display: flex; flex-direction: column;">
+<header class="ad-header"><a class="ad-brand" href="DocumentsMine.dc.html">Ajaia Docs</a><div class="ad-me"><span class="ad-av ad-av-md ad-av-alice" role="img" aria-label="Alice Rao">AR</span>Alice Rao<a class="ad-btn ad-btn-ghost ad-btn-sm" href="Login.dc.html">Switch user</a></div></header><main style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6);"><p class="body" style="margin: 0; color: var(--muted); max-width: 640px;">Each import error shows as a toast at the bottom right and stays until dismissed. Nothing is created.</p><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); max-width: 900px;"><div style="display: flex; flex-direction: column; gap: var(--space-2);"><span class="section-label" style="color: var(--muted);">Wrong type</span><div class="ad-toast ad-toast-error" role="alert" style=""><span class="ad-toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5 M12 16h.01 M12 3l9 17H3z"></path></svg></span><p>Only .txt, .md, .docx and .html files are supported.</p><button class="ad-iconbtn" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg></button></div></div><div style="display: flex; flex-direction: column; gap: var(--space-2);"><span class="section-label" style="color: var(--muted);">Over 5 MB</span><div class="ad-toast ad-toast-error" role="alert" style=""><span class="ad-toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5 M12 16h.01 M12 3l9 17H3z"></path></svg></span><p>This file is larger than 5 MB.</p><button class="ad-iconbtn" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg></button></div></div><div style="display: flex; flex-direction: column; gap: var(--space-2);"><span class="section-label" style="color: var(--muted);">No text</span><div class="ad-toast ad-toast-error" role="alert" style=""><span class="ad-toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5 M12 16h.01 M12 3l9 17H3z"></path></svg></span><p>This file has no text we can import.</p><button class="ad-iconbtn" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg></button></div></div><div style="display: flex; flex-direction: column; gap: var(--space-2);"><span class="section-label" style="color: var(--muted);">Corrupt .docx</span><div class="ad-toast ad-toast-error" role="alert" style=""><span class="ad-toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5 M12 16h.01 M12 3l9 17H3z"></path></svg></span><p>We couldn't read this Word file. Try saving it again or export as .txt.</p><button class="ad-iconbtn" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg></button></div></div><div style="display: flex; flex-direction: column; gap: var(--space-2);"><span class="section-label" style="color: var(--muted);">Too large after conversion (server 413)</span><div class="ad-toast ad-toast-error" role="alert" style=""><span class="ad-toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5 M12 16h.01 M12 3l9 17H3z"></path></svg></span><p>This file is too large to import (max ~350 KB of text after conversion).</p><button class="ad-iconbtn" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg></button></div></div></div></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

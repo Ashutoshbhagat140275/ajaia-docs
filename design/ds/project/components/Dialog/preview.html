@@ -1,0 +1,12 @@
+<!-- @dsCard group="Overlays" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Dialog — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AjaiaDocs, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h(A.Dialog,{title:"Delete \u201cQ1 planning notes\u201d?",footer:h(React.Fragment,null,h(A.Button,{variant:"ghost"},"Cancel"),h(A.Button,{variant:"danger"},"Delete"))}, h("p",{style:{margin:0}},"This can\u2019t be undone. People you shared it with lose access.")));
+</script>
+</body>
+</html>

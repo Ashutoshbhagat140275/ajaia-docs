@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Editor - Option B</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ajaiadocs/tokens.css">
+<link rel="stylesheet" href="ds/ajaiadocs/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#b45309}a:hover{color:#92400e}
+</style>
+</helmet>
+<div style="min-height: 900px; background: var(--bg); color: var(--body); font-family: var(--font-sans); display: flex; flex-direction: column;">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); min-height: 64px; padding: var(--space-2) var(--space-8); background: var(--surface); border-bottom: 1px solid var(--line);">
+    <a class="ad-brand" href="#" aria-label="Ajaia Docs, back to documents" style="font-size: 20px;">Docs</a>
+    <span aria-hidden="true" style="width: 1px; height: 24px; background: var(--line);"></span>
+    <div style="display: flex; align-items: baseline; gap: var(--space-3); flex: 1 1 320px; min-width: 0;">
+      <label class="ad-sr" for="b-title">Document title</label>
+      <input id="b-title" class="doc-title" value="Welcome to Ajaia Docs" style="border: 1px solid transparent; border-radius: var(--radius-sm); padding: 0 var(--space-1); background: transparent; color: var(--ink); min-width: 0; flex: 1 1 auto; font-size: 24px; line-height: 30px;">
+    </div>
+    <span class="ad-badge ad-badge-owner">Owner</span>
+    <span class="ad-status" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l9-10"></path></svg>Saved</span>
+    <span class="ad-status ad-status-live" role="status"><span class="ad-dot" aria-hidden="true"></span>Live</span>
+    <span class="ad-presence" aria-label="3 people in this document"><span class="ad-av ad-av-alice" title="Alice Rao (You) · Owner">AR</span><span class="ad-av ad-av-bob" title="Bob Mehta · Editor">BM</span><span class="ad-av ad-av-carol" title="Carol Diaz · View only">CD</span></span>
+    <button class="ad-btn ad-btn-primary" type="button">Share</button>
+    <button class="ad-iconbtn" type="button" aria-label="Signed in as Alice Rao. Switch user" style="width: 40px; height: 40px;"><span class="ad-av ad-av-md ad-av-alice" aria-hidden="true">AR</span></button>
+  </header>
+  <main style="flex: 1; padding: var(--space-8) var(--space-8) var(--space-12);">
+    <div style="max-width: var(--paper-width); margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);">
+      <div class="ad-toolbar" role="toolbar" aria-label="Formatting" style="border: 0; border-bottom: 1px solid var(--line); border-radius: var(--radius-md) var(--radius-md) 0 0; padding: var(--space-2) var(--space-4); justify-content: center;">
+        <button class="ad-tbtn" type="button" aria-label="Undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5 M4 9h10a6 6 0 0 1 0 12h-3"></path></svg></button>
+        <button class="ad-tbtn" type="button" aria-label="Redo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5l-5-5 M20 9H10a6 6 0 0 0 0 12h3"></path></svg></button>
+        <span class="ad-tsep" aria-hidden="true"></span>
+        <label class="ad-sr" for="b-style">Text style</label>
+        <select id="b-style" class="ad-tselect"><option>Normal text</option><option>Heading 1</option><option>Heading 2</option><option>Heading 3</option></select>
+        <span class="ad-tsep" aria-hidden="true"></span>
+        <button class="ad-tbtn" type="button" aria-label="Bold" aria-pressed="true"><b>B</b></button>
+        <button class="ad-tbtn" type="button" aria-label="Italic" aria-pressed="false"><i style="font-family: Georgia, serif;">I</i></button>
+        <button class="ad-tbtn" type="button" aria-label="Underline" aria-pressed="false"><u>U</u></button>
+        <button class="ad-tbtn" type="button" aria-label="Strikethrough" aria-pressed="false"><s>S</s></button>
+        <button class="ad-tbtn" type="button" aria-label="Inline code" aria-pressed="false"><span style="font-family: ui-monospace, Consolas, monospace; font-size: 13px;">&lt;/&gt;</span></button>
+        <span class="ad-tsep" aria-hidden="true"></span>
+        <button class="ad-tbtn" type="button" aria-label="Bulleted list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01"></path></svg></button>
+        <button class="ad-tbtn" type="button" aria-label="Numbered list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10 M10 12h10 M10 18h10 M4 5l1-1v4 M4 14h2l-2 3h2"></path></svg></button>
+        <button class="ad-tbtn" type="button" aria-label="Code block" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4l4 4 M16 8l4 4l-4 4"></path></svg></button>
+        <span class="ad-tsep" aria-hidden="true"></span>
+        <button class="ad-tbtn" type="button" aria-label="Link" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"></path></svg></button>
+        <span class="ad-tsep" aria-hidden="true"></span>
+        <button class="ad-tbtn" type="button" aria-label="Align left" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16 M4 10h10 M4 14h16 M4 18h10"></path></svg></button>
+        <button class="ad-tbtn" type="button" aria-label="Align center" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16 M7 10h10 M4 14h16 M7 18h10"></path></svg></button>
+        <button class="ad-tbtn" type="button" aria-label="Align right" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16 M10 10h10 M4 14h16 M10 18h10"></path></svg></button>
+      </div>
+      <article class="ad-paper" aria-label="Document text" style="border: 0; border-radius: 0 0 var(--radius-md) var(--radius-md);">
+        <h1>Getting started</h1>
+        <p>Ajaia Docs is a small editor for shared writing. Use the toolbar for <b>bold</b>, <i>italic</i>, <u>underline</u>, headings and lists. Everything saves on its own.</p>
+        <h2>Share with your team</h2>
+        <p>Open <b>Share</b> and add a teammate as an Editor or a Viewer<span class="ad-caret ad-caret-bob"><em>Bob Mehta</em></span>. Editors can change the text; viewers watch the changes arrive live.</p>
+        <ul>
+          <li>Import a <code>.docx</code>, <code>.md</code>, <code>.txt</code> or <code>.html</code> file as a new document.</li>
+          <li>Find any document from the list with the title search.</li>
+          <li>Read the <a href="#">sharing guide</a> before inviting people.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="meta" style="text-align: center; color: var(--muted); margin: var(--space-4) 0 0;">Sample document and names.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

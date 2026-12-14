@@ -1,0 +1,164 @@
+{
+ "EditorOwner.dc.html": {
+  "title": "Editor",
+  "page": "m2-documents",
+  "h": 900,
+  "interactive": true
+ },
+ "EditorNew.dc.html": {
+  "title": "Editor - New document",
+  "page": "m2-documents",
+  "h": 820,
+  "interactive": false
+ },
+ "EditorSaveStates.dc.html": {
+  "title": "Editor - Save states",
+  "page": "m2-documents",
+  "h": 520,
+  "interactive": false
+ },
+ "EditorConflict.dc.html": {
+  "title": "Editor - Changed elsewhere",
+  "page": "m2-documents",
+  "h": 900,
+  "interactive": false
+ },
+ "EditorNotFound.dc.html": {
+  "title": "Editor - Not found",
+  "page": "m2-documents",
+  "h": 640,
+  "interactive": false
+ },
+ "DocumentsMine.dc.html": {
+  "title": "Documents",
+  "page": "m3-documents-list",
+  "h": 800,
+  "interactive": true
+ },
+ "DocumentsShared.dc.html": {
+  "title": "Documents - Shared with me",
+  "page": "m3-documents-list",
+  "h": 700,
+  "interactive": true
+ },
+ "DocumentsEmpty.dc.html": {
+  "title": "Documents - Empty",
+  "page": "m3-documents-list",
+  "h": 760,
+  "interactive": false
+ },
+ "DocumentsSharedEmpty.dc.html": {
+  "title": "Documents - Shared with me empty",
+  "page": "m3-documents-list",
+  "h": 700,
+  "interactive": false
+ },
+ "DocumentsNoMatch.dc.html": {
+  "title": "Documents - No search match",
+  "page": "m3-documents-list",
+  "h": 700,
+  "interactive": false
+ },
+ "DocumentsLoading.dc.html": {
+  "title": "Documents - Loading",
+  "page": "m3-documents-list",
+  "h": 640,
+  "interactive": false
+ },
+ "DocumentsError.dc.html": {
+  "title": "Documents - Couldn't load",
+  "page": "m3-documents-list",
+  "h": 560,
+  "interactive": false
+ },
+ "DocumentsRowMenu.dc.html": {
+  "title": "Documents - Row menu",
+  "page": "m3-documents-list",
+  "h": 800,
+  "interactive": false
+ },
+ "DocumentsDelete.dc.html": {
+  "title": "Documents - Delete confirm",
+  "page": "m3-documents-list",
+  "h": 800,
+  "interactive": false
+ },
+ "ImportImporting.dc.html": {
+  "title": "Import button - Importing",
+  "page": "m4-file-import",
+  "h": 800,
+  "interactive": true
+ },
+ "ImportDone.dc.html": {
+  "title": "Import button - Imported",
+  "page": "m4-file-import",
+  "h": 880,
+  "interactive": false
+ },
+ "ImportErrors.dc.html": {
+  "title": "Import button - Errors",
+  "page": "m4-file-import",
+  "h": 600,
+  "interactive": false
+ },
+ "ShareDialog.dc.html": {
+  "title": "Share dialog",
+  "page": "m5-sharing",
+  "h": 900,
+  "interactive": true
+ },
+ "ShareDialogError.dc.html": {
+  "title": "Share dialog - Unknown email",
+  "page": "m5-sharing",
+  "h": 900,
+  "interactive": false
+ },
+ "ShareDialogEmpty.dc.html": {
+  "title": "Share dialog - Only you",
+  "page": "m5-sharing",
+  "h": 820,
+  "interactive": false
+ },
+ "EditorAsEditor.dc.html": {
+  "title": "Editor - Editor role",
+  "page": "m5-sharing",
+  "h": 900,
+  "interactive": false
+ },
+ "EditorAsViewer.dc.html": {
+  "title": "Editor - View only",
+  "page": "m5-sharing",
+  "h": 900,
+  "interactive": false
+ },
+ "EditorLiveBob.dc.html": {
+  "title": "Editor - Live",
+  "page": "m6-live-editing",
+  "h": 900,
+  "interactive": true
+ },
+ "EditorConnecting.dc.html": {
+  "title": "Editor - Connecting",
+  "page": "m6-live-editing",
+  "h": 760,
+  "interactive": false
+ },
+ "EditorReconnecting.dc.html": {
+  "title": "Editor - Reconnecting",
+  "page": "m6-live-editing",
+  "h": 900,
+  "interactive": false
+ },
+ "EditorOffline.dc.html": {
+  "title": "Editor - Offline",
+  "page": "m6-live-editing",
+  "h": 900,
+  "interactive": false
+ },
+ "EditorAccessRemoved.dc.html": {
+  "title": "Editor - Access removed",
+  "page": "m6-live-editing",
+  "h": 640,
+  "interactive": false
+ }
+}

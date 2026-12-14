@@ -1,0 +1,85 @@
+/* Ajaia Docs design tokens - generated from the Design System (design/ds/project/tokens.json).
+   Edit the Design System first, then update this file to match.
+
+   How to use (Tailwind v4), in web/src/index.css:
+     @import "tailwindcss";
+     @import "./styles/tokens.css";
+   Tailwind turns every token below into a CSS variable (e.g. --color-ink) AND a utility
+   (bg-ink, text-muted, border-line, rounded-md, shadow-pop, font-serif, text-body, h-control-md).
+   The default Tailwind palette is switched off, so only these colors exist: never write raw hex in components.
+   Fonts: load Inter (400, 500, 600) and Cormorant Garamond (500, 600) from Google Fonts in web/index.html. */
+
+@theme {
+  --color-*: initial;
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f5f5;
+  --color-line: #e5e5e5;
+  --color-line-strong: #8a8a8a;
+  --color-ink: #171717;
+  --color-ink-hover: #262626;
+  --color-body: #404040;
+  --color-muted: #6b6b6b;
+  --color-on-ink: #ffffff;
+  --color-accent: #b45309;
+  --color-accent-soft: #fef3c7;
+  --color-accent-ink: #92400e;
+  --color-success: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-warning: #a16207;
+  --color-warning-soft: #fef9c3;
+  --color-warning-ink: #713f12;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-danger-ink: #7f1d1d;
+  --color-scrim: rgba(23, 23, 23, 0.32);
+  --color-user-alice: #1d4ed8;
+  --color-user-bob: #15803d;
+  --color-user-carol: #be185d;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Type styles: text-page-title, text-doc-title, text-doc-h1 ... (size + line height + weight) */
+  --text-page-title: 32px;   --text-page-title--line-height: 36px;   --text-page-title--font-weight: 600; --text-page-title--letter-spacing: -0.01em;
+  --text-doc-title: 28px;    --text-doc-title--line-height: 34px;    --text-doc-title--font-weight: 600;  --text-doc-title--letter-spacing: -0.01em;
+  --text-doc-h1: 34px;       --text-doc-h1--line-height: 40px;       --text-doc-h1--font-weight: 600;     --text-doc-h1--letter-spacing: -0.01em;
+  --text-doc-h2: 26px;       --text-doc-h2--line-height: 32px;       --text-doc-h2--font-weight: 600;
+  --text-dialog-title: 24px; --text-dialog-title--line-height: 30px; --text-dialog-title--font-weight: 600;
+  --text-doc-h3: 18px;       --text-doc-h3--line-height: 26px;       --text-doc-h3--font-weight: 600;
+  --text-doc-body: 16px;     --text-doc-body--line-height: 28px;
+  --text-body: 15px;         --text-body--line-height: 22px;
+  --text-label: 13px;        --text-label--line-height: 18px;        --text-label--font-weight: 500;
+  --text-meta: 13px;         --text-meta--line-height: 18px;
+  --text-section-label: 12px; --text-section-label--line-height: 16px; --text-section-label--font-weight: 500; --text-section-label--letter-spacing: 0.14em;
+
+  /* Spacing: Tailwind's 4px step, so p-1=4, p-2=8, p-3=12, p-4=16, p-6=24, p-8=32, p-12=48 match space-1..space-12 */
+  --spacing: 4px;
+
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-pop: 0 4px 16px rgba(23, 23, 23, 0.08), 0 1px 3px rgba(23, 23, 23, 0.06);
+  --shadow-dialog: 0 16px 48px rgba(23, 23, 23, 0.18);
+
+  /* Sizes: h-control-md, h-control-sm, size-avatar-sm, h-header, max-w-paper, max-w-content */
+  --spacing-control-md: 36px;
+  --spacing-control-sm: 32px;
+  --spacing-avatar-sm: 24px;
+  --spacing-avatar-md: 32px;
+  --spacing-header: 56px;
+  --container-paper: 816px;
+  --container-content: 1120px;
+}
+
+@layer base {
+  html { background: var(--color-bg); color: var(--color-body); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  ::selection { background: var(--color-accent-soft); }
+}

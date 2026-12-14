@@ -1,0 +1,58 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ajaia Docs</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; width:960px; height:300px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:300px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:300px; }
+  .ink { fill:var(--ink); }
+  .amber { fill:var(--accent); }
+  .tint { fill:var(--accent-soft); }
+  .paper { fill:var(--surface); stroke:var(--line); stroke-width:1; }
+  .rule { stroke:var(--line); stroke-width:1; }
+  .rule-on-ink { stroke:var(--ink-hover); stroke-width:1; }
+  .blk { rx:var(--radius-md); }
+  .words { position:absolute; left:var(--space-8); bottom:var(--space-8); max-width:440px; }
+  .name { margin:0; font-family:var(--font-serif); font-size:104px; line-height:.95; font-weight:600; letter-spacing:-.01em; color:var(--ink); }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:14px; line-height:20px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 300" width="480" height="300">
+<!--
+  blocks      ink 192x264 slab bled off the top (the monochrome identity, largest) · accent 96x96 (the one warm hue) · accent-soft 144x120 tint · one surface "paper" sheet 160x216 with a line hairline · ≈38% of 960x300
+  arrangement one tall ink slab with satellites: the paper sheet overlaps the slab like a page on a desk; amber and tint sit below it on one baseline space-8 above the edge; gutters space-4
+  pattern     editorial row ("borders, not shadows", serif headings): five hairline rules at a space-6 pitch cross the paper and run on into the ink slab in ink-hover, like a ruled sheet
+  scales      sides in space-4/space-6 multiples; gutters space-4; rule pitch space-6; corners radius-md
+-->
+<rect class="ink blk" x="272" y="-24" width="192" height="264" rx="6"/>
+<rect class="paper blk" x="128" y="24" width="160" height="216" rx="6"/>
+<line class="rule" x1="152" y1="72" x2="264" y2="72"/>
+<line class="rule" x1="152" y1="96" x2="264" y2="96"/>
+<line class="rule" x1="152" y1="120" x2="264" y2="120"/>
+<line class="rule" x1="152" y1="144" x2="240" y2="144"/>
+<line class="rule" x1="152" y1="168" x2="264" y2="168"/>
+<line class="rule-on-ink" x1="288" y1="72" x2="448" y2="72"/>
+<line class="rule-on-ink" x1="288" y1="96" x2="448" y2="96"/>
+<line class="rule-on-ink" x1="288" y1="120" x2="448" y2="120"/>
+<line class="rule-on-ink" x1="288" y1="144" x2="448" y2="144"/>
+<line class="rule-on-ink" x1="288" y1="168" x2="448" y2="168"/>
+<rect class="amber blk" x="16" y="172" width="96" height="96" rx="6"/>
+<rect class="tint blk" x="128" y="252" width="144" height="120" rx="6"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Ajaia<br>Docs</h1>
+<p class="tag">Quiet pages for shared writing.</p>
+</div>
+</div>
+</body>
+</html>

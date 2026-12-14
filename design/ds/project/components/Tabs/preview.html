@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=72 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Tabs — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AjaiaDocs, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{style:{padding:"16px"}}, h(A.Tabs,{label:"Documents",active:"shared",tabs:[{id:"mine",label:"My documents",count:3},{id:"shared",label:"Shared with me",count:1}]})));
+</script>
+</body>
+</html>

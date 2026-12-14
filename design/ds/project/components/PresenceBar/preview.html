@@ -1,0 +1,12 @@
+<!-- @dsCard group="People" height=64 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>PresenceBar — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AjaiaDocs, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"ad-stage"}, h(A.PresenceBar,{people:[{name:"Alice Rao",color:"alice",role:"owner",you:true},{name:"Bob Mehta",color:"bob",role:"editor"},{name:"Carol Diaz",color:"carol",role:"viewer"}]})));
+</script>
+</body>
+</html>

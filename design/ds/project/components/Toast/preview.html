@@ -1,0 +1,12 @@
+<!-- @dsCard group="Feedback" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Toast — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AjaiaDocs, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"ad-col",style:{padding:"16px"}}, h(A.Toast,{tone:"success",message:"Shared with Bob Mehta as Editor"}), h(A.Toast,{tone:"error",message:"Only .txt, .md, .docx and .html files are supported."})));
+</script>
+</body>
+</html>

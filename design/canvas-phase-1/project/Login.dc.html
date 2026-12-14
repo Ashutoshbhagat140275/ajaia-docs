@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>User switcher</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ajaiadocs/tokens.css">
+<link rel="stylesheet" href="ds/ajaiadocs/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--accent-ink)}
+.pick{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-6)}
+.pick:hover{border-color:var(--line-strong)}
+.pick:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 800px; background: var(--bg); color: var(--body); font-family: var(--font-sans); display: flex; flex-direction: column;">
+  <header class="ad-header"><span class="ad-brand">Ajaia Docs</span></header>
+  <main style="flex: 1; width: 100%; max-width: 880px; margin: 0 auto; box-sizing: border-box; padding: 96px var(--space-8) var(--space-12); display: flex; flex-direction: column; gap: var(--space-6);">
+    <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+      <h1 class="page-title" style="margin: 0; color: var(--ink);">Pick a demo user</h1>
+      <p class="body" style="margin: 0; color: var(--muted);">This demo has no passwords. Pick a user to see their documents and sharing.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4);">
+      <a class="pick" href="DocumentsMine.dc.html">
+        <span class="ad-av ad-av-md ad-av-alice" aria-hidden="true">AR</span>
+        <span style="display: flex; flex-direction: column; gap: 2px;"><span class="body" style="font-weight: 600; color: var(--ink);">Alice Rao</span><span class="meta" style="color: var(--muted);">alice@ajaia.test</span></span>
+        <span class="ad-badge ad-badge-owner">Owns the Welcome doc</span>
+      </a>
+      <a class="pick" href="DocumentsShared.dc.html">
+        <span class="ad-av ad-av-md ad-av-bob" aria-hidden="true">BM</span>
+        <span style="display: flex; flex-direction: column; gap: 2px;"><span class="body" style="font-weight: 600; color: var(--ink);">Bob Mehta</span><span class="meta" style="color: var(--muted);">bob@ajaia.test</span></span>
+        <span class="ad-badge ad-badge-editor">Editor on Welcome</span>
+      </a>
+      <a class="pick" href="#">
+        <span class="ad-av ad-av-md ad-av-carol" aria-hidden="true">CD</span>
+        <span style="display: flex; flex-direction: column; gap: 2px;"><span class="body" style="font-weight: 600; color: var(--ink);">Carol Diaz</span><span class="meta" style="color: var(--muted);">carol@ajaia.test</span></span>
+        <span class="ad-badge ad-badge-viewer">Viewer on Welcome</span>
+      </a>
+    </div>
+    <p class="meta" style="margin: 0; color: var(--muted);">You can switch user at any time from the top bar.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

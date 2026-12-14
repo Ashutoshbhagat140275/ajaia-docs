@@ -1,0 +1,29 @@
+/* Ajaia Docs — generated from tokens.json (canvas copy, written by hand from design/ds/project/tokens.json) */
+:root, [data-theme="light"] {
+  --bg: #fafafa; --surface: #ffffff; --surface-muted: #f5f5f5; --line: #e5e5e5; --line-strong: #8a8a8a;
+  --ink: #171717; --ink-hover: #262626; --body: #404040; --muted: #6b6b6b; --on-ink: #ffffff;
+  --accent: #b45309; --accent-soft: #fef3c7; --accent-ink: #92400e;
+  --success: #15803d; --success-soft: #dcfce7; --warning: #a16207; --warning-soft: #fef9c3; --warning-ink: #713f12;
+  --danger: #b91c1c; --danger-soft: #fee2e2; --danger-ink: #7f1d1d; --scrim: rgba(23,23,23,0.32);
+  --user-alice: #1d4ed8; --user-bob: #15803d; --user-carol: #be185d;
+  --shadow-pop: 0 4px 16px rgba(23,23,23,0.08), 0 1px 3px rgba(23,23,23,0.06);
+  --shadow-dialog: 0 16px 48px rgba(23,23,23,0.18);
+}
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --radius-sm: 4px; --radius-md: 6px; --radius-full: 9999px;
+  --control-md: 36px; --control-sm: 32px; --avatar-sm: 24px; --avatar-md: 32px; --header-h: 56px; --paper-width: 816px; --content-max: 1120px;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.page-title { font-family: var(--font-serif); font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.01em; }
+.doc-title { font-family: var(--font-serif); font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.01em; }
+.doc-h1 { font-family: var(--font-serif); font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -0.01em; }
+.doc-h2 { font-family: var(--font-serif); font-size: 26px; line-height: 32px; font-weight: 600; }
+.dialog-title { font-family: var(--font-serif); font-size: 24px; line-height: 30px; font-weight: 600; }
+.doc-h3 { font-family: var(--font-sans); font-size: 18px; line-height: 26px; font-weight: 600; }
+.doc-body { font-family: var(--font-sans); font-size: 16px; line-height: 28px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; }
+.meta { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 400; }
+.section-label { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }

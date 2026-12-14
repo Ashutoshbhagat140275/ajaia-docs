@@ -1,0 +1,12 @@
+<!-- @dsCard group="Documents" height=260 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>DocumentTable — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AjaiaDocs, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{style:{padding:"12px"}}, h(A.DocumentTable,{rows:[{title:"Welcome to Ajaia Docs",owner:{name:"Alice Rao",color:"alice",you:true},role:"owner",edited:"Edited 5 min ago"},{title:"Q1 planning notes",owner:{name:"Alice Rao",color:"alice",you:true},role:"owner",edited:"Edited yesterday"},{title:"Interview loop checklist",owner:{name:"Alice Rao",color:"alice",you:true},role:"owner",edited:"Edited 12 Dec"}]})));
+</script>
+</body>
+</html>

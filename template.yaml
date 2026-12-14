@@ -1,0 +1,241 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Ajaia Docs - HTTP API (Express on Lambda), WebSocket API for live editing, DynamoDB tables.
+
+Parameters:
+  JwtSecret:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: Secret that signs session tokens. Pass with --parameter-overrides, never commit it.
+  AllowedOrigins:
+    Type: String
+    Default: http://localhost:5173
+    Description: Comma-separated web origins allowed by CORS (the Amplify URL + localhost).
+  TablePrefix:
+    Type: String
+    Default: ajaia-docs-
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures: [arm64]
+    MemorySize: 512
+    Environment:
+      Variables:
+        TABLE_PREFIX: !Ref TablePrefix
+        JWT_SECRET: !Ref JwtSecret
+        ALLOWED_ORIGINS: !Ref AllowedOrigins
+        NODE_OPTIONS: --enable-source-maps
+        WS_CALLBACK_URL: !Sub https://${WebSocketApi}.execute-api.${AWS::Region}.amazonaws.com/live
+
+Resources:
+  # ---------- Data ----------
+  DocumentsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub ${TablePrefix}Documents
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: docId, AttributeType: S }
+        - { AttributeName: ownerId, AttributeType: S }
+        - { AttributeName: updatedAt, AttributeType: S }
+      KeySchema: [{ AttributeName: docId, KeyType: HASH }]
+      GlobalSecondaryIndexes:
+        - IndexName: byOwner
+          KeySchema: [{ AttributeName: ownerId, KeyType: HASH }, { AttributeName: updatedAt, KeyType: RANGE }]
+          Projection: { ProjectionType: INCLUDE, NonKeyAttributes: [title] }
+
+  SharesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub ${TablePrefix}Shares
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: docId, AttributeType: S }
+        - { AttributeName: userId, AttributeType: S }
+      KeySchema: [{ AttributeName: docId, KeyType: HASH }, { AttributeName: userId, KeyType: RANGE }]
+      GlobalSecondaryIndexes:
+        - IndexName: byUser
+          KeySchema: [{ AttributeName: userId, KeyType: HASH }, { AttributeName: docId, KeyType: RANGE }]
+          Projection: { ProjectionType: ALL }
+
+  DocUpdatesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub ${TablePrefix}DocUpdates
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: docId, AttributeType: S }
+        - { AttributeName: updateId, AttributeType: S }
+      KeySchema: [{ AttributeName: docId, KeyType: HASH }, { AttributeName: updateId, KeyType: RANGE }]
+
+  ConnectionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub ${TablePrefix}Connections
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: connectionId, AttributeType: S }
+        - { AttributeName: docId, AttributeType: S }
+      KeySchema: [{ AttributeName: connectionId, KeyType: HASH }]
+      GlobalSecondaryIndexes:
+        - IndexName: byDoc
+          KeySchema: [{ AttributeName: docId, KeyType: HASH }, { AttributeName: connectionId, KeyType: RANGE }]
+          Projection: { ProjectionType: ALL }
+      TimeToLiveSpecification: { AttributeName: ttl, Enabled: true }
+
+  # ---------- HTTP API ----------
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: $default
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: api/dist/http/
+      Handler: index.handler
+      Timeout: 10
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref DocumentsTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref SharesTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref DocUpdatesTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref ConnectionsTable }
+        - Statement:
+            - Effect: Allow
+              Action: execute-api:ManageConnections
+              Resource: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${WebSocketApi}/*
+      Events:
+        Proxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: "/{proxy+}"
+            Method: ANY
+
+  # ---------- WebSocket API (live editing) ----------
+  WebSocketApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: ajaia-docs-live
+      ProtocolType: WEBSOCKET
+      RouteSelectionExpression: $request.body.action
+
+  WsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: api/dist/ws/
+      Handler: index.message
+      Timeout: 6
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref DocumentsTable }
+        - DynamoDBReadPolicy: { TableName: !Ref SharesTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref DocUpdatesTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref ConnectionsTable }
+        - Statement:
+            - Effect: Allow
+              Action: execute-api:ManageConnections
+              Resource: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${WebSocketApi}/*
+
+  WsConnectFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: api/dist/ws/
+      Handler: index.connect
+      Timeout: 6
+      Policies:
+        - DynamoDBReadPolicy: { TableName: !Ref DocumentsTable }
+        - DynamoDBReadPolicy: { TableName: !Ref SharesTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref ConnectionsTable }
+
+  WsDisconnectFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: api/dist/ws/
+      Handler: index.disconnect
+      Timeout: 10
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref DocumentsTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref DocUpdatesTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref ConnectionsTable }
+
+  ConnectIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref WebSocketApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${WsConnectFunction.Arn}/invocations
+  DisconnectIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref WebSocketApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${WsDisconnectFunction.Arn}/invocations
+  DefaultIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref WebSocketApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${WsFunction.Arn}/invocations
+
+  ConnectRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref WebSocketApi
+      RouteKey: $connect
+      Target: !Sub integrations/${ConnectIntegration}
+  DisconnectRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref WebSocketApi
+      RouteKey: $disconnect
+      Target: !Sub integrations/${DisconnectIntegration}
+  DefaultRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref WebSocketApi
+      RouteKey: $default
+      Target: !Sub integrations/${DefaultIntegration}
+
+  WsDeployment:
+    Type: AWS::ApiGatewayV2::Deployment
+    DependsOn: [ConnectRoute, DisconnectRoute, DefaultRoute]
+    Properties: { ApiId: !Ref WebSocketApi }
+  WsStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref WebSocketApi
+      StageName: live
+      DeploymentId: !Ref WsDeployment
+      DefaultRouteSettings: { ThrottlingBurstLimit: 200, ThrottlingRateLimit: 100 }
+
+  WsConnectPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref WsConnectFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${WebSocketApi}/*
+  WsDisconnectPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref WsDisconnectFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${WebSocketApi}/*
+  WsDefaultPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref WsFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${WebSocketApi}/*
+
+Outputs:
+  HttpApiUrl:
+    Description: Set as VITE_API_URL in Amplify
+    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com
+  WebSocketUrl:
+    Description: Set as VITE_WS_URL in Amplify
+    Value: !Sub wss://${WebSocketApi}.execute-api.${AWS::Region}.amazonaws.com/live

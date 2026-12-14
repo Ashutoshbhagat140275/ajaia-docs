@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>TextField — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AjaiaDocs, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"ad-stage",style:{alignItems:"flex-start"}}, h(A.TextField,{label:"Email",placeholder:"name@ajaia.test",style:{width:"240px"}}), h(A.TextField,{label:"Email",value:"dan@ajaia.test",error:"No user with that email. Try alice@, bob@ or carol@ajaia.test.",style:{width:"300px"}}), h(A.TextField,{label:"Search by title",hideLabel:true,search:true,placeholder:"Search by title",style:{width:"260px"}})));
+</script>
+</body>
+</html>

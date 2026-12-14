@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Editor - Save states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/ajaiadocs/tokens.css">
+<link rel="stylesheet" href="ds/ajaiadocs/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--accent-ink)}
+a.ad-btn,a.ad-iconbtn,a.ad-row-title,a.ad-brand{text-decoration:none}
+a.ad-row-title{color:var(--ink)}
+</style>
+</helmet>
+<div style="position: relative; min-height: 520px; background: var(--bg); color: var(--body); font-family: var(--font-sans); display: flex; flex-direction: column;">
+<header class="ad-header"><a class="ad-brand" href="DocumentsMine.dc.html">Ajaia Docs</a><div class="ad-me"><span class="ad-av ad-av-md ad-av-alice" role="img" aria-label="Alice Rao">AR</span>Alice Rao<a class="ad-btn ad-btn-ghost ad-btn-sm" href="Login.dc.html">Switch user</a></div></header><div style="display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-8) 0;"><div style="display: flex; flex-direction: column; gap: var(--space-2);"><span class="section-label" style="color: var(--muted); padding: 0 var(--space-8);">Saving</span><div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-3) var(--space-8); background: var(--surface); border-bottom: 1px solid var(--line);"><a class="ad-iconbtn" href="DocumentsMine.dc.html" aria-label="Back to documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"></path></svg></a><div style="display: flex; flex-direction: column; flex: 1 1 320px; min-width: 0;"><label class="ad-sr" for="doc-title">Document title</label><input id="doc-title" class="doc-title" value="Welcome to Ajaia Docs" style="border: 1px solid transparent; border-radius: var(--radius-sm); padding: 0 var(--space-1); margin-left: calc(-1 * var(--space-1)); background: transparent; color: var(--ink); min-width: 0;"></div><span class="ad-badge ad-badge-owner">Owner</span><span class="ad-status" role="status"><span class="ad-spin" aria-hidden="true"></span>Saving…</span><a class="ad-btn ad-btn-primary" href="ShareDialog.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a3 3 0 1 0 0-.01 M8 12a3 3 0 1 0 0-.01 M16 16a3 3 0 1 0 0-.01 M10.6 10.7l2.8-1.4 M10.6 13.3l2.8 1.4"></path></svg>Share</a></div></div><div style="display: flex; flex-direction: column; gap: var(--space-2);"><span class="section-label" style="color: var(--muted); padding: 0 var(--space-8);">Save failed, retrying (2 s, 4 s, 8 s)</span><div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-3) var(--space-8); background: var(--surface); border-bottom: 1px solid var(--line);"><a class="ad-iconbtn" href="DocumentsMine.dc.html" aria-label="Back to documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"></path></svg></a><div style="display: flex; flex-direction: column; flex: 1 1 320px; min-width: 0;"><label class="ad-sr" for="doc-title">Document title</label><input id="doc-title" class="doc-title" value="Welcome to Ajaia Docs" style="border: 1px solid transparent; border-radius: var(--radius-sm); padding: 0 var(--space-1); margin-left: calc(-1 * var(--space-1)); background: transparent; color: var(--ink); min-width: 0;"></div><span class="ad-badge ad-badge-owner">Owner</span><span class="ad-status ad-status-failed" role="status">Save failed – retrying</span><a class="ad-btn ad-btn-primary" href="ShareDialog.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a3 3 0 1 0 0-.01 M8 12a3 3 0 1 0 0-.01 M16 16a3 3 0 1 0 0-.01 M10.6 10.7l2.8-1.4 M10.6 13.3l2.8 1.4"></path></svg>Share</a></div></div><div style="display: flex; flex-direction: column; gap: var(--space-2);"><span class="section-label" style="color: var(--muted); padding: 0 var(--space-8);">Save failed after 3 tries</span><div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-3) var(--space-8); background: var(--surface); border-bottom: 1px solid var(--line);"><a class="ad-iconbtn" href="DocumentsMine.dc.html" aria-label="Back to documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"></path></svg></a><div style="display: flex; flex-direction: column; flex: 1 1 320px; min-width: 0;"><label class="ad-sr" for="doc-title">Document title</label><input id="doc-title" class="doc-title" value="Welcome to Ajaia Docs" style="border: 1px solid transparent; border-radius: var(--radius-sm); padding: 0 var(--space-1); margin-left: calc(-1 * var(--space-1)); background: transparent; color: var(--ink); min-width: 0;"></div><span class="ad-badge ad-badge-owner">Owner</span><span class="ad-status ad-status-failed" role="status">Save failed – <button class="ad-linkbtn" type="button">Retry</button></span><a class="ad-btn ad-btn-primary" href="ShareDialog.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a3 3 0 1 0 0-.01 M8 12a3 3 0 1 0 0-.01 M16 16a3 3 0 1 0 0-.01 M10.6 10.7l2.8-1.4 M10.6 13.3l2.8 1.4"></path></svg>Share</a></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":520}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

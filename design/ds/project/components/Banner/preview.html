@@ -1,0 +1,12 @@
+<!-- @dsCard group="Feedback" height=130 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Banner — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AjaiaDocs, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"ad-col",style:{padding:"16px"}}, h(A.Banner,{tone:"warning",message:"This document was changed somewhere else. Reload to get the latest version.",action:h(A.Button,{size:"sm"},"Reload")}), h(A.Banner,{tone:"neutral",message:"View only \u2014 you\u2019ll see changes live."})));
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Foundations" height=64 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Icon — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AjaiaDocs, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div",{className:"ad-stage",style:{color:"var(--body)"}}, ["doc","search","plus","upload","more","close","check","alert","back","undo","redo","ul","ol","codeblock","link","left","center","right","share","trash","users"].map(function(n){return h("span",{key:n,title:n,style:{width:"20px",height:"20px",display:"inline-block"}},h(A.Icon,{name:n}))})));
+</script>
+</body>
+</html>
