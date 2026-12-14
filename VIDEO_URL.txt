@@ -1,1 +1,5 @@
-Walkthrough video (3-5 min): <ADD LOOM OR UNLISTED YOUTUBE LINK HERE>
+Walkthrough video (3 min 13 s, captioned screen recording of the live app):
+https://claude.ai/artifact/PtwrWK5e2h6jN4D2h2UyVE
+
+The MP4 is also in this folder: video/walkthrough.mp4
+Voice-over script with timings: VIDEO_SCRIPT.md

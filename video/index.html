@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ajaia Docs walkthrough</title>
+<meta name="claude:search" content="A 3-minute captioned screen recording of Ajaia Docs, a small collaborative document editor, running on its live deployment. It shows creating and formatting a document, sharing as Editor or Viewer, two people editing live, file import and role-based views, with a chapter list beside the player.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#141414);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#171717,#f2f2f2);--muted:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e5e5e5,#333333);--accent:light-dark(#b45309,#f59e0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1{font:600 clamp(32px,5vw,48px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
+h1::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin:0 12px 6px 0;vertical-align:middle}
+.lead{color:var(--muted);margin:0 0 24px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+video{width:100%;border-radius:6px;border:1px solid var(--line);background:#000;display:block}
+ol{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:6px}
+li{border-bottom:1px solid var(--line)}li:last-child{border-bottom:0}
+button{all:unset;display:flex;gap:12px;width:100%;box-sizing:border-box;padding:10px 14px;cursor:pointer;min-height:44px;align-items:center}
+button:hover{background:color-mix(in srgb,var(--line) 50%,transparent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;flex:none;width:3.2em}
+.note{color:var(--muted);font-size:14px;margin:16px 0 0}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Ajaia Docs walkthrough</h1>
+<p class="lead">A captioned recording of the live app at <a href="https://main.d311axgebfyym1.amplifyapp.com">main.d311axgebfyym1.amplifyapp.com</a>: create, format, share, edit together live, import, and each role's view.</p>
+<div class="grid">
+<video id="v" src="walkthrough.mp4" controls preload="metadata" playsinline></video>
+<ol id="ch" aria-label="Chapters"></ol>
+</div>
+<p class="note">Recorded from the deployed site on AWS (Amplify, API Gateway, Lambda, DynamoDB). Bob's typing comes from a second browser.</p>
+</main>
+<script>
+{
+const chapters=[[0,"Sign in as a demo user"],[22,"Alice's documents"],[30,"Create, rename, format"],[48,"Share as Editor or Viewer"],[66,"Bob edits live"],[90,"Import a Markdown file"],[112,"Bob's Editor view"],[120,"Carol's Viewer view"],[128,"Owner deletes"],[142,"Key decisions"],[152,"What was cut"],[163,"How AI was used"],[184,"Stack"]];
+const v=document.getElementById("v"),ol=document.getElementById("ch");
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+ol.innerHTML=chapters.map(([t,l])=>`<li><button type="button" data-t="${t}"><time>${fmt(t)}</time><span>${l}</span></button></li>`).join("");
+ol.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;v.currentTime=Number(b.dataset.t);v.play().catch(()=>{});});
+}
+</script>
+</body>
+</html>

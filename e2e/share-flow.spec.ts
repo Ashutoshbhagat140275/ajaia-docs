@@ -25,6 +25,7 @@ test("Alice creates and formats a doc, shares it with Bob, and they edit it live
 
   // Alice: share with Bob as Editor.
   await alice.getByRole("button", { name: "Share" }).click();
+  await expect(alice.getByRole("dialog")).toContainText("Share “E2E doc”"); // shows the renamed title
   await alice.getByLabel("Add people by email").fill("bob@ajaia.test");
   await alice.getByRole("button", { name: "Add" }).click();
   await expect(alice.getByText("Shared with Bob Mehta as Editor")).toBeVisible();

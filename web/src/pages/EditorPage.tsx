@@ -58,7 +58,9 @@ function Gone({ title, text }: { title: string; text: string }) {
 
 /** Title bar (spec/08 Layout patterns → Editor). */
 function TitleBar({ doc, role, save, live, people, onShare }: {
-  doc: DocumentDetail; role: Role; save?: SaveState | null; live?: LiveState; people?: PresencePerson[]; onShare: () => void;
+  doc: DocumentDetail; role: Role; save?: SaveState | null; live?: LiveState; people?: PresencePerson[];
+  /** Gets the current (possibly renamed) title, so the Share dialog never shows a stale one. */
+  onShare: (currentTitle: string) => void;
 }) {
   const [title, setTitle] = useState(doc.title);
   const saved = useRef(doc.title);
@@ -108,7 +110,7 @@ function TitleBar({ doc, role, save, live, people, onShare }: {
       {save && <SaveStatus state={save} onReload={() => window.location.reload()} />}
       {live && <LiveStatus state={live} />}
       {people && people.length > 0 && <PresenceBar people={people} />}
-      {can(role, "share") && <Button variant="primary" icon={Share2} onClick={onShare}>Share</Button>}
+      {can(role, "share") && <Button variant="primary" icon={Share2} onClick={() => onShare(saved.current)}>Share</Button>}
     </div>
   );
 }
@@ -138,7 +140,7 @@ function HttpEditor({ doc }: { doc: DocumentDetail }) {
   const role = doc.myRole;
   const editable = can(role, "edit");
   const [save, setSave] = useState<SaveState>("saved");
-  const [sharing, setSharing] = useState(false);
+  const [sharing, setSharing] = useState<string | null>(null);
   const toast = useToast();
   const st = useRef({ version: doc.version, dirty: false, inFlight: false, timer: 0 as unknown as ReturnType<typeof setTimeout>, retry: 0, conflict: false });
 
@@ -203,7 +205,7 @@ function HttpEditor({ doc }: { doc: DocumentDetail }) {
 
   return (
     <>
-      <TitleBar doc={doc} role={role} save={editable ? save : null} onShare={() => setSharing(true)} />
+      <TitleBar doc={doc} role={role} save={editable ? save : null} onShare={setSharing} />
       {editable && <ToolbarStrip editor={editor} disabled={save === "conflict"} onLinkError={(m) => toast("error", m)} />}
       <Paper editor={editor} above={
         save === "conflict" ? (
@@ -214,7 +216,7 @@ function HttpEditor({ doc }: { doc: DocumentDetail }) {
           <Banner tone="neutral">View only.</Banner>
         ) : undefined
       } />
-      {sharing && <ShareDialog docId={doc.docId} title={doc.title} onClose={() => setSharing(false)} />}
+      {sharing !== null && <ShareDialog docId={doc.docId} title={sharing} onClose={() => setSharing(null)} />}
     </>
   );
 }
@@ -224,7 +226,7 @@ function LiveEditor({ doc }: { doc: DocumentDetail }) {
   const session = getSession()!;
   const role = doc.myRole;
   const toast = useToast();
-  const [sharing, setSharing] = useState(false);
+  const [sharing, setSharing] = useState<string | null>(null);
   const me = useMemo<LiveUser>(
     () => ({ userId: session.user.userId, name: session.user.name, colorKey: session.user.color, color: userHex(session.user.color), role }),
     [session.user, role],
@@ -273,7 +275,7 @@ function LiveEditor({ doc }: { doc: DocumentDetail }) {
 
   return (
     <>
-      <TitleBar doc={doc} role={role} save={canEdit && ready ? "saved" : null} live={status} people={people} onShare={() => setSharing(true)} />
+      <TitleBar doc={doc} role={role} save={canEdit && ready ? "saved" : null} live={status} people={people} onShare={setSharing} />
       {canEdit && <ToolbarStrip editor={editor} disabled={!writable} onLinkError={(m) => toast("error", m)} />}
       {!ready ? (
         <main className="flex flex-1 flex-col px-8 pb-12 pt-8">
@@ -286,9 +288,7 @@ function LiveEditor({ doc }: { doc: DocumentDetail }) {
           : undefined
         } />
       )}
-      {sharing && (
-        <ShareDialog docId={doc.docId} title={doc.title} onClose={() => { setSharing(false); }} />
-      )}
+      {sharing !== null && <ShareDialog docId={doc.docId} title={sharing} onClose={() => setSharing(null)} />}
     </>
   );
 }

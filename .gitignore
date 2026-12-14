@@ -8,3 +8,6 @@ samconfig.toml
 test-results/
 playwright-report/
 .data/
+video/*.webm
+video/*.png
+video/onboarding.md
